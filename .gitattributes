@@ -1,0 +1,6 @@
+# Lo que no entra en el zip que se reparte (git archive).
+/.gitattributes export-ignore
+/.gitignore     export-ignore
+/README.md      export-ignore
+/tests          export-ignore
+/assets/LEEME.md export-ignore

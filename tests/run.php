@@ -96,5 +96,14 @@ crmoc_t(crmoc_sanitize(['api_base' => 'http://localhost:8000'])['api_base'] === 
 
 crmoc_t(has_action('wp_footer') !== false, 'el plugin se engancha a wp_footer');
 
+// Logo de la página de ajustes: assets/logo.svg o assets/logo.png, si existe.
+$crmoc_logo_dir = dirname(CRMOC_FILE) . '/assets';
+$crmoc_tiene_logo = is_file($crmoc_logo_dir . '/logo.svg') || is_file($crmoc_logo_dir . '/logo.png');
+if ($crmoc_tiene_logo) {
+    crmoc_t(preg_match('#/assets/logo\.(svg|png)$#', crmoc_logo_url()) === 1, 'con logo en assets/ la página de ajustes lo usa');
+} else {
+    crmoc_t(crmoc_logo_url() === '', 'sin logo en assets/ la página de ajustes sale sin logo');
+}
+
 WP_CLI::log('');
 WP_CLI::log(sprintf('== Resultado: %d OK, %d fallas', $GLOBALS['crmoc_t']['ok'], $GLOBALS['crmoc_t']['fail']));

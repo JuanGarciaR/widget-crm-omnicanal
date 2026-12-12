@@ -18,6 +18,17 @@ datos de ningún sitio en el código.
   (https y wss).
 - Desactivar el plugin quita el chat; borrarlo desde *Plugins* borra también sus ajustes (opción `crm_omnicanal_chat`).
 
+## Logo
+Pon `assets/logo.svg` (o `assets/logo.png`) y sale junto al título en *Ajustes → Chat del CRM*. Sin archivo, la
+página sale sin logo. En la lista de Plugins WordPress solo muestra íconos de plugins publicados en wordpress.org.
+
+## Empaquetar (zip para repartir)
+    git archive --format=zip --prefix=crm-omnicanal-chat/ -o crm-omnicanal-chat-1.0.0.zip HEAD
+
+`.gitattributes` deja fuera `tests/`, este README, `.gitignore`, `.gitattributes` y `assets/LEEME.md`. Lo que se
+reparte lleva `readme.txt` (al estilo WordPress) y `LICENSE`. `Update URI: false` en la cabecera evita que WordPress
+lo confunda con un plugin de wordpress.org del mismo nombre.
+
 ## Pruebas
 En un WordPress de pruebas (home_url en localhost):
 

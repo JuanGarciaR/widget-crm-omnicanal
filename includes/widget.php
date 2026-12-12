@@ -68,6 +68,20 @@ function crmoc_valid_base(string $url): string
     return esc_url_raw($url, ['https', 'http']);
 }
 
+/**
+ * URL del logo que se muestra en Ajustes → Chat del CRM, o '' si no hay.
+ * Se toma el primero que exista de assets/logo.svg y assets/logo.png. Sin archivo, la página sale sin logo.
+ */
+function crmoc_logo_url(): string
+{
+    foreach (['logo.svg', 'logo.png'] as $file) {
+        if (is_file(dirname(CRMOC_FILE) . '/assets/' . $file)) {
+            return plugins_url('assets/' . $file, CRMOC_FILE);
+        }
+    }
+    return '';
+}
+
 /** Limpia lo que llega del formulario de ajustes. */
 function crmoc_sanitize($input): array
 {

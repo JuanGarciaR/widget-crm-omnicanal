@@ -7,7 +7,9 @@
  * Requires PHP:      8.2
  * Author:            Juan García R
  * License:           GPL-2.0-or-later
+ * License URI:       https://www.gnu.org/licenses/gpl-2.0.html
  * Text Domain:       crm-omnicanal-chat
+ * Update URI:        false
  */
 
 if (!defined('ABSPATH')) {
@@ -15,6 +17,7 @@ if (!defined('ABSPATH')) {
 }
 
 define('CRMOC_VERSION', '1.0.0');
+define('CRMOC_FILE', __FILE__);
 
 require_once __DIR__ . '/includes/widget.php';
 if (is_admin()) {
