@@ -73,4 +73,4 @@ WordPress solo muestra íconos en esa lista para los plugins publicados en wordp
 == Changelog ==
 
 = 1.0.0 =
-* Primera versión: chat del CRM en el sitio público, ajustes en Ajustes → Chat del CRM, filtro `crmoc_show`, vaciado de caché al guardar y borrado de ajustes al desinstalar.
+* Primera versión: chat del CRM en el sitio público, ajustes en Ajustes → Chat del CRM con el logo de Imperio Agéntico, filtro `crmoc_show`, vaciado de caché al guardar y borrado de ajustes al desinstalar.
