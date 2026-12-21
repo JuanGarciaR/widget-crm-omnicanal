@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       Chat del CRM Omnicanal
  * Description:       Muestra en el sitio público el chat (widget.js) del CRM Omnicanal. Se configura en Ajustes → Chat del CRM. Viene apagado.
- * Version:           1.0.0
+ * Version:           1.0.1
  * Requires at least: 6.5
  * Requires PHP:      8.2
  * Author:            Juan García R
@@ -16,7 +16,7 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
-define('CRMOC_VERSION', '1.0.0');
+define('CRMOC_VERSION', '1.0.1');
 define('CRMOC_FILE', __FILE__);
 
 require_once __DIR__ . '/includes/widget.php';
