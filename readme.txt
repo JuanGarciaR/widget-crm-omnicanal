@@ -3,7 +3,7 @@ Tags: chat, chatbot, asistente, crm, whatsapp
 Requires at least: 6.5
 Tested up to: 7.1
 Requires PHP: 8.2
-Stable tag: 1.0.0
+Stable tag: 1.0.1
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -23,7 +23,7 @@ Necesitas tener un CRM Omnicanal funcionando, con el canal **Chat en tu web** ac
 
 == Installation ==
 
-1. En WordPress, ve a **Plugins → Añadir nuevo → Subir plugin**, elige el archivo `crm-omnicanal-chat-1.0.0.zip` y pulsa **Instalar ahora**. Luego, **Activar**.
+1. En WordPress, ve a **Plugins → Añadir nuevo → Subir plugin**, elige el archivo `crm-omnicanal-chat.zip` y pulsa **Instalar ahora**. Luego, **Activar**.
 2. En tu CRM, entra a **Conexiones → Chat en tu web** y copia la **clave del widget**.
 3. En tu CRM, en esa misma tarjeta, agrega el **dominio de tu sitio** a los dominios permitidos del widget (por ejemplo `https://www.tunegocio.cl`). Si no lo agregas, el chat no carga.
 4. En WordPress, ve a **Ajustes → Chat del CRM**:
@@ -71,6 +71,10 @@ Al desactivarlo, el chat desaparece del sitio y tus ajustes se guardan. Al borra
 WordPress solo muestra íconos en esa lista para los plugins publicados en wordpress.org. El logo se ve dentro de **Ajustes → Chat del CRM**.
 
 == Changelog ==
+
+= 1.0.1 =
+* Seguridad: para poner, cambiar o borrar la URL del CRM el usuario necesita el permiso `unfiltered_html`. En WordPress Multisite, el administrador de un sitio que no es superadministrador ya no puede cambiarla: se conserva la anterior y sale un aviso. Los demás ajustes se guardan igual.
+* Si tu sitio define `DISALLOW_UNFILTERED_HTML`, la URL del CRM ya no se puede cambiar desde los ajustes; la que tienes guardada sigue funcionando.
 
 = 1.0.0 =
 * Primera versión: chat del CRM en el sitio público, ajustes en Ajustes → Chat del CRM con el logo de Imperio Agéntico, filtro `crmoc_show`, vaciado de caché al guardar y borrado de ajustes al desinstalar.

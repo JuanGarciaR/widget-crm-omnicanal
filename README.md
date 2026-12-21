@@ -23,7 +23,7 @@ Pon `assets/logo.svg` (o `assets/logo.png`) y sale junto al título en *Ajustes 
 página sale sin logo. En la lista de Plugins WordPress solo muestra íconos de plugins publicados en wordpress.org.
 
 ## Empaquetar (zip para repartir)
-    git archive --format=zip --prefix=crm-omnicanal-chat/ -o crm-omnicanal-chat-1.0.0.zip HEAD
+    git archive --format=zip --prefix=crm-omnicanal-chat/ -o crm-omnicanal-chat.zip HEAD
 
 `.gitattributes` deja fuera `tests/`, este README, `.gitignore`, `.gitattributes` y `assets/LEEME.md`. Lo que se
 reparte lleva `readme.txt` (al estilo WordPress) y `LICENSE`. `Update URI: false` en la cabecera evita que WordPress
