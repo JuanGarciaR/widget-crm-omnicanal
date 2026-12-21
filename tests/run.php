@@ -95,7 +95,9 @@ crmoc_t($s['api_base'] === '' && $s['enabled'] === false, 'si la anterior tampoc
 crmoc_t(crmoc_sanitize(['api_base' => 'http://localhost:8000'])['api_base'] === 'http://localhost:8000', 'acepta http://localhost para pruebas');
 
 // Cambiar la URL del CRM exige unfiltered_html (en Multisite, solo superadministradores).
-$crmoc_admin = get_users(['role' => 'administrator', 'number' => 1, 'fields' => 'ID'])[0] ?? 0;
+$crmoc_admin = is_multisite()
+    ? (get_user_by('login', get_super_admins()[0] ?? '')->ID ?? 0)
+    : (get_users(['role' => 'administrator', 'number' => 1, 'fields' => 'ID'])[0] ?? 0);
 $crmoc_sin_html = static fn (array $caps, string $cap): array => $cap === 'unfiltered_html' ? ['do_not_allow'] : $caps;
 $crmoc_otra = 'https://otro-crm.ejemplo.test';
 wp_set_current_user((int) $crmoc_admin);

@@ -8,7 +8,7 @@ if (!defined('ABSPATH')) {
 const CRMOC_PAGE = 'crm-omnicanal-chat';
 
 add_action('admin_menu', static function (): void {
-    add_options_page('Chat del CRM', 'Chat del CRM', 'manage_options', CRMOC_PAGE, 'crmoc_settings_page');
+    add_options_page('Chat del CRM Imperial', 'Chat del CRM', 'manage_options', CRMOC_PAGE, 'crmoc_settings_page');
 });
 
 add_filter('plugin_action_links_' . plugin_basename(CRMOC_FILE), static function (array $links): array {
@@ -40,7 +40,7 @@ function crmoc_settings_page(): void
             <?php if (($logo = crmoc_logo_url()) !== '') : ?>
                 <img src="<?php echo esc_url($logo); ?>" alt="" style="height:40px;width:auto;vertical-align:middle;margin-right:10px">
             <?php endif; ?>
-            Chat del CRM
+            Chat del CRM Imperial
         </h1>
         <p>Muestra el chat del asistente del CRM Omnicanal en todas las páginas del sitio público. El dominio de este sitio debe estar en la lista de dominios permitidos del widget en el CRM.</p>
         <?php settings_errors(CRMOC_OPTION); ?>

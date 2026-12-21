@@ -3,7 +3,7 @@ Tags: chat, chatbot, asistente, crm, whatsapp
 Requires at least: 6.5
 Tested up to: 7.1
 Requires PHP: 8.2
-Stable tag: 1.0.1
+Stable tag: 1.0.2
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -64,13 +64,17 @@ Este plugin no se publica en wordpress.org, así que WordPress no avisa de versi
 
 = ¿Qué pasa si lo desactivo o lo borro? =
 
-Al desactivarlo, el chat desaparece del sitio y tus ajustes se guardan. Al borrarlo desde **Plugins**, también se borran sus ajustes.
+Al desactivarlo, el chat desaparece del sitio y tus ajustes se guardan. Al borrarlo desde **Plugins**, también se borran sus ajustes. En WordPress Multisite se borran los de todos los sitios de la red.
 
 = ¿Por qué en la lista de Plugins sale un ícono genérico? =
 
 WordPress solo muestra íconos en esa lista para los plugins publicados en wordpress.org. El logo se ve dentro de **Ajustes → Chat del CRM**.
 
 == Changelog ==
+
+= 1.0.2 =
+* El título de la página de ajustes ahora es «Chat del CRM Imperial».
+* WordPress Multisite: al borrar el plugin se borran los ajustes de todos los sitios de la red; antes solo se borraban los del sitio principal.
 
 = 1.0.1 =
 * Seguridad: para poner, cambiar o borrar la URL del CRM el usuario necesita el permiso `unfiltered_html`. En WordPress Multisite, el administrador de un sitio que no es superadministrador ya no puede cambiarla: se conserva la anterior y sale un aviso. Los demás ajustes se guardan igual.
