@@ -107,6 +107,13 @@ function crmoc_sanitize($input): array
         $clean['api_base'] = crmoc_valid_base((string) $before['api_base']);
         crmoc_settings_error('api_base', 'La URL del CRM debe empezar con https:// (se mantuvo la anterior).');
     }
+    // La URL decide qué JavaScript corre en el sitio: cambiarla exige unfiltered_html, que en Multisite solo tienen los
+    // superadministradores. Sin usuario (WP-CLI, código del servidor) no se restringe.
+    $before_base = crmoc_valid_base((string) $before['api_base']);
+    if ($clean['api_base'] !== $before_base && is_user_logged_in() && !current_user_can('unfiltered_html')) {
+        $clean['api_base'] = $before_base;
+        crmoc_settings_error('api_base_cap', 'Tu usuario no tiene permiso para cambiar la URL del CRM (se mantuvo la anterior). Pídeselo a un superadministrador.');
+    }
     if ($clean['enabled'] && ($clean['api_key'] === '' || $clean['api_base'] === '')) {
         $clean['enabled'] = false;
         crmoc_settings_error('enabled', 'Faltan la clave del widget o la URL del CRM: el chat queda apagado.');

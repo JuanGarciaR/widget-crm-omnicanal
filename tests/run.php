@@ -94,6 +94,25 @@ $s = crmoc_sanitize(['enabled' => '1', 'api_key' => 'x', 'api_base' => 'ftp://cr
 crmoc_t($s['api_base'] === '' && $s['enabled'] === false, 'si la anterior tampoco era válida, queda sin URL y apagado');
 crmoc_t(crmoc_sanitize(['api_base' => 'http://localhost:8000'])['api_base'] === 'http://localhost:8000', 'acepta http://localhost para pruebas');
 
+// Cambiar la URL del CRM exige unfiltered_html (en Multisite, solo superadministradores).
+$crmoc_admin = get_users(['role' => 'administrator', 'number' => 1, 'fields' => 'ID'])[0] ?? 0;
+$crmoc_sin_html = static fn (array $caps, string $cap): array => $cap === 'unfiltered_html' ? ['do_not_allow'] : $caps;
+$crmoc_otra = 'https://otro-crm.ejemplo.test';
+wp_set_current_user((int) $crmoc_admin);
+crmoc_t_set(['enabled' => true, 'api_key' => 'x', 'api_base' => CRMOC_T_CRM]);
+crmoc_t(current_user_can('unfiltered_html') && crmoc_sanitize(['api_base' => $crmoc_otra])['api_base'] === $crmoc_otra, 'con unfiltered_html se puede cambiar la URL del CRM');
+add_filter('map_meta_cap', $crmoc_sin_html, 10, 2);
+crmoc_t(current_user_can('manage_options') && !current_user_can('unfiltered_html'), 'el usuario de prueba es administrador sin unfiltered_html');
+$s = crmoc_sanitize(['enabled' => '1', 'api_key' => 'nueva', 'api_base' => $crmoc_otra, 'title' => 'Bot']);
+crmoc_t($s['api_base'] === CRMOC_T_CRM && in_array('api_base_cap', array_column(get_settings_errors(CRMOC_OPTION), 'code'), true), 'sin unfiltered_html se conserva la URL anterior y se avisa');
+crmoc_t($s['enabled'] === true && $s['api_key'] === 'nueva' && $s['title'] === 'Bot', 'sin unfiltered_html se guardan los demás ajustes');
+crmoc_t(crmoc_sanitize(['api_base' => ''])['api_base'] === CRMOC_T_CRM, 'sin unfiltered_html tampoco se puede borrar la URL');
+crmoc_t_set([]);
+$s = crmoc_sanitize(['enabled' => '1', 'api_key' => 'x', 'api_base' => $crmoc_otra]);
+crmoc_t($s['api_base'] === '' && $s['enabled'] === false, 'sin unfiltered_html no se puede poner la primera URL');
+remove_filter('map_meta_cap', $crmoc_sin_html, 10);
+wp_set_current_user(0);
+
 crmoc_t(has_action('wp_footer') !== false, 'el plugin se engancha a wp_footer');
 
 // Logo de la página de ajustes: assets/logo.svg o assets/logo.png, si existe.
